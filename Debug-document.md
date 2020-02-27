@@ -37,7 +37,7 @@ git clone https://github.com/Kyligence/kylin-on-parquet-v2.git -b build-engine_v
 2. 运行testBuildJob() 现在是无法直接运行的，还需后续步骤的配置
 3. working directory  
    配置为$KYLIN_SOURCE_HOME/kylin-spark-project  
-   ![config](images/1.png)
+   ![config](http://chuantu.xyz/t6/721/1582815782x1031866013.png)
 4. 添加VM option
    ```shell
    -Dkylin.hadoop.conf.dir=/etc/hadoop/conf
