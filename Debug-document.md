@@ -29,7 +29,8 @@ git clone https://github.com/Kyligence/kylin-on-parquet-v2.git -b build-engine_v
   #或者直接添加为系统环境变量
   SPARK_LOCAL_IP=${VPN_LOCAL_IP}
   ```
-  ![vpn](images/2.png)
+  
+  ![vpn](http://chuantu.xyz/t6/721/1582815735x1031866013.png)
   
 ## IDEA配置
 1. 在IDEA中打开/Users/rupeng.wang/Kyligence/Developments/kylin/kylin-parquet/kylin-spark-project/kylin-spark-engine/src/test/java/org/apache/kylin/engine/spark/job/SparkCubingJobTest.java
