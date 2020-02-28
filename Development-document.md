@@ -10,8 +10,8 @@ ln -s settings.xml.aliyun settings.xml
 ## 获取源码
 ```shell
 git clone https://github.com/Kyligence/kylin-on-parquet-v2.git -b build-engine_v2
-# 编译安装(因为KE代码并没有遵守CheckStyle规范，目前还在做)
- mvn clean install -Dcheckstyle.skip=true -DskipTests
+# 编译安装(当前代码遵守Kylin的Check style规范)
+ mvn clean install -DskipTests
 ```
 
 ## 核心module介绍
