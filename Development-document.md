@@ -51,7 +51,6 @@ git clone https://github.com/Kyligence/kylin-on-parquet-v2.git -b build-engine_v
      * kylin.env=DEV
      * kylin.metadata.url=kylin_metadata@hbase
      * kylin.env.hdfs-working-dir=/kylin
-     * kylin.engine.parquet.job-jar=${KYLIN_SOURCE_HOME}/parquet-assembly/target/parquet-assembly-3.0.0-SNAPSHOT-job.jar
 
 ## UT介绍
 目前build, merge都在SparkCubingJobTest里面
