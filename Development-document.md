@@ -54,5 +54,5 @@ mvn clean install -Dcheckstyle.skip=true -DskipTests
 * testBuildJob()  
   build cube and check parquet file
 
-* testBuildTwoSegmentsAndMerge()
+* testBuildTwoSegmentsAndMerge()  
   merge two segments and check parquet file
