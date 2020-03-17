@@ -1,17 +1,9 @@
 # Kylin on parquet开发文档
-## Maven配置 
-下载配置文件[settings.xml.aliyun](https://olapio.atlassian.net/wiki/download/attachments/2883590/settings.xml.aliyun?version=2&modificationDate=1567406479923&cacheVersion=1&api=v2)到本地，放置在~/.m2路径（或其他maven路径）; 如果jenkins是用的jenkins账户，home目录是/var/lib/jenkins/
-建立软连接启用该配置文件：
-```shell
-cd ~/.m2
-wget https://olapio.atlassian.net/wiki/download/attachments/2883590/settings.xml.aliyun?version=2&modificationDate=1567406479923&cacheVersion=1&api=v2
-ln -s settings.xml.aliyun settings.xml
-```
 ## 获取源码
 ```shell
 git clone https://github.com/Kyligence/kylin-on-parquet-v2.git -b build-engine_v2
-# 编译安装(当前代码遵守Kylin的Check style规范)
- mvn clean install -DskipTests
+# 编译安装
+mvn clean install -Dcheckstyle.skip=true -DskipTests
 ```
 
 ## 核心module介绍
@@ -19,12 +11,17 @@ git clone https://github.com/Kyligence/kylin-on-parquet-v2.git -b build-engine_v
   * kylin-spark-engine  parquet构建相关代码
   * kylin-spark-common  通用的组件(目前还没什么东西)
   * kylin-spark-metadata  parquet相关metadata以及与kylin metadata的convert接口相关代码
+  * kylin-spark-test    集成测试相关代码
 * parquet-assemly  用于打包parquet构建需要的jar包
 
 ## 环境配置
 * 下载安装spark
-  spark-newten-2.4.1-r17
-* 如果提交Spark job到集群上有经过公司VPN的话，需要修改${SPARK_HOME}/spark-env.sh, 加入
+  ```bash
+  # spark version is spark-newten-2.4.1-r17
+  ${SOURCE_CODE_HOME}/build/script/download-spark.sh
+  ```
+  
+* 如果提交Spark job到集群上有经过公司VPN(或者其他VPN服务)的话，需要修改${SPARK_HOME}/spark-env.sh, 加入
   ```bash
   #或者直接添加为系统环境变量
   SPARK_LOCAL_IP=${VPN_LOCAL_IP}
