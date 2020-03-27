@@ -6,7 +6,7 @@ git clone https://github.com/Kyligence/kylin-on-parquet-v2.git
 mvn clean install -Dcheckstyle.skip=true -DskipTests
 ```
 
-## 核心module介绍
+## Modules
 * kylin-spark-project  
   All parquet related code
   * kylin-spark-engine  
