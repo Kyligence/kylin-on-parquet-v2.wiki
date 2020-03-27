@@ -1,58 +1,44 @@
-# Kylin on parquet开发文档
-## 获取源码
+# Kylin on Parquet Development Document
+## Source code
 ```shell
-git clone https://github.com/Kyligence/kylin-on-parquet-v2.git -b build-engine_v2
-# 编译安装
+git clone https://github.com/Kyligence/kylin-on-parquet-v2.git
+# Compile 
 mvn clean install -Dcheckstyle.skip=true -DskipTests
 ```
 
 ## 核心module介绍
-* kylin-spark-project  所有包含parquet相关的代码
-  * kylin-spark-engine  parquet构建相关代码
-  * kylin-spark-common  通用的组件(目前还没什么东西)
-  * kylin-spark-metadata  parquet相关metadata以及与kylin metadata的convert接口相关代码
-  * kylin-spark-test    集成测试相关代码
-* parquet-assemly  用于打包parquet构建需要的jar包
+* kylin-spark-project  
+  All parquet related code
+  * kylin-spark-engine  
+  cube build engine
+  * kylin-spark-common  
+  commont utils
+  * kylin-spark-metadata  
+  parquet metadata
+  * kylin-spark-query 
+  query engine
+  * kylin-spark-test    
+    integration test cases
+* parquet-assemly  
+  package the job jar 
 
-## 环境配置
-* 下载安装spark
+## Environment
+* Download spark(Not support community version)
   ```bash
-  # spark version is spark-newten-2.4.1-r17
+  # spark version is spark-2.4.1-os-kylin-r3
   ${SOURCE_CODE_HOME}/build/script/download-spark.sh
   ```
   
-* 如果提交Spark job到集群上有经过公司VPN(或者其他VPN服务)的话，需要修改${SPARK_HOME}/spark-env.sh, 加入
+* If you submit Spark job through VPN service，you may need to change the following property which in ${SPARK_HOME}/spark-env.sh 
   ```bash
-  #或者直接添加为系统环境变量
+  #or add as system envirionment property
   SPARK_LOCAL_IP=${VPN_LOCAL_IP}
   ```
-  
-  ![vpn](http://chuantu.xyz/t6/721/1582815735x1031866013.png)
-  
-## IDEA配置
-1. 在IDEA中打开/Users/rupeng.wang/Kyligence/Developments/kylin/kylin-parquet/kylin-spark-project/kylin-spark-engine/src/test/java/org/apache/kylin/engine/spark/job/SparkCubingJobTest.java
-2. 运行testBuildJob() 现在是无法直接运行的，还需后续步骤的配置
-3. working directory  
-   配置为$KYLIN_SOURCE_HOME/kylin-spark-project  
-   ![config](http://chuantu.xyz/t6/721/1582815782x1031866013.png)
-4. 添加VM option
-   ```shell
-   -Dkylin.hadoop.conf.dir=/etc/hadoop/conf
-   ```
-5. kylin.properties
-   * Local UT模式(修改${KYLIN_SOURCE_HOME}/examples/test_case_data/localmeta_n/kylin.properties)
-     * kylin.env=UT
-     * kylin.metadata.url=${KYLIN_SOURCE_HOME}/examples/test_case_data/localmeta_n (绝对路径）
-     * kylin.env.hdfs-working-dir=file://${KYLIN_SOURCE_HOME}/examples/test_case_data/localmeta_n(绝对路径）
-   * Debug tomcat模式(修改${KYLIN_SOURCE_HOME}/examples/test_case_data/sandbox/kylin.properties)
-     * kylin.env=DEV
-     * kylin.metadata.url=kylin_metadata@hbase
-     * kylin.env.hdfs-working-dir=/kylin
 
-## UT介绍
-目前build, merge都在SparkCubingJobTest里面
-* testBuildJob()  
-  build cube and check parquet file
+  
+## Debug
+There are two ways to debug locally without connecting with sandbox
+* UT
+   All test cases support debug with local metadata. Such as cube build UT SparkCubingJobTest whose path is ${KYLIN_SOURCE_ROOT}/kylin-spark-project/kylin-spark-engine/src/test/java/org/apache/kylin/engine/spark/job/SparkCubingJobTest.java
+* Debug with tomcat
 
-* testBuildTwoSegmentsAndMerge()  
-  merge two segments and check parquet file
