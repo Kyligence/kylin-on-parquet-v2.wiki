@@ -89,8 +89,7 @@ There are two ways to debug locally without connecting with sandbox
 
    	 ![](http://nichunen-pic.oss-cn-shanghai.aliyuncs.com/2020-03-27-%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202020-03-27%20%E4%B8%8B%E5%8D%887.42.11.png)
 
-   8. Create a project
-
+   8. Create a project 
    	![](http://nichunen-pic.oss-cn-shanghai.aliyuncs.com/2020-03-27-114709.png)
 
    9. Load csv data source by pressing button "Data Source->Load CSV File as Table" on "Model" page, and set the schema for your table. Then press "submit" to save.
