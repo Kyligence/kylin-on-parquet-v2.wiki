@@ -40,5 +40,10 @@ mvn clean install -DskipTests
 There are two ways to debug locally without connecting with sandbox
 * UT
    All test cases support debug with local metadata. Such as cube build UT SparkCubingJobTest whose path is ${KYLIN_SOURCE_ROOT}/kylin-spark-project/kylin-spark-engine/src/test/java/org/apache/kylin/engine/spark/job/SparkCubingJobTest.java
+   * testBuildJob()  
+   build cube and check parquet file
+
+   * testBuildTwoSegmentsAndMerge()  
+   merge two segments and check parquet file
 * Debug with tomcat
 
