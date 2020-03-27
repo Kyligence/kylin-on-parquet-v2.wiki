@@ -109,6 +109,4 @@ There are two ways to debug locally without connecting with sandbox
 
    	![](http://nichunen-pic.oss-cn-shanghai.aliyuncs.com/2020-03-27-131947.png)
 
-   	
-
-14. Query the cube data on "Insight" page
+   14. Query the cube data on "Insight" page
