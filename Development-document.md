@@ -3,7 +3,7 @@
 ```shell
 git clone https://github.com/Kyligence/kylin-on-parquet-v2.git
 # Compile 
-mvn clean install -Dcheckstyle.skip=true -DskipTests
+mvn clean install -DskipTests
 ```
 
 ## Modules
