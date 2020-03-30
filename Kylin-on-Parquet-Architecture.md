@@ -116,6 +116,7 @@ This proposal is to use Apache Parquet + Spark to replace HBase:
   * Cluster mode only
   * Affect spark configuration property: spark.executor.instances
 
+  [[images/adaptively_adjust.png]]
 ##### Flat table and Gloable Dictionary
 
 ###### Improve
