@@ -154,13 +154,13 @@ This proposal is to use Apache Parquet + Spark to replace HBase:
 
 ### Storage
 The flowing is the tree of parquet storage dictory in FS. As we can see, cuboids are saved into path spliced by Cube Name, Segment Name and Cuboid Id, which is processed by PathManager.java .
-<center><img src="https://user-images.githubusercontent.com/9884693/77876182-d4395c80-7284-11ea-9293-a3a9b0f3dc38.png" alt="architure"><div>Storage</div></center>
+<center><img width="350" src="https://user-images.githubusercontent.com/9884693/77876182-d4395c80-7284-11ea-9293-a3a9b0f3dc38.png" alt="architure"><div>Storage</div></center>
 
 #### Parquet file schema
 If there is a dimension combination of [d1, d2, d3] and measures of [m1, m2]，then a parquet file like this will be generated:
 Columns 1, 2, and 3 correspond to Dimension d1, d2, and d3, respectivelyColumn 11 and 12 respectively correspond to Measure m1, m2 
 
-<center><img src="https://user-images.githubusercontent.com/9884693/77876176-d13e6c00-7284-11ea-897b-f098ba3acea9.png" alt="architure"><div>Parquet</div></center>
+<center><img width="600" src="https://user-images.githubusercontent.com/9884693/77876176-d13e6c00-7284-11ea-897b-f098ba3acea9.png" alt="architure"><div>Parquet</div></center>
 
 #### Data types mapping in Parquet
 * How do you encode the data into a parquet?
