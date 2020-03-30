@@ -76,10 +76,12 @@ There are two ways to debug locally without connecting with sandbox
 
    5. Open the config file for local debug with path "$KYLIN_SOURCE_DIR/examples/test_case_data/sandbox/kylin.properties", config items below:
 
-   	- Set `kylin.storage.url` to a path of your local machine, like `kylin.storage.url=/tmp/kylin`, your should create the folder first
-   	- set `kylin.env.hdfs-working-dir` to a path of your local machine with prefix "file://", like `kylin.env.hdfs-working-dir=file:///tmp/kylin_data`
-   	- Set `kylin.engine.spark-conf.spark.master` to local mode, `kylin.engine.spark-conf.spark.master=local`
-   	- Set `kylin.engine.spark-conf.spark.eventLog.dir` to a path of your local machine for the spark log, like `kylin.engine.spark-conf.spark.eventLog.dir=/tmp/spark-history`, your should create the folder first
+     * Set `kylin.metadata.url` to a path of your local metadata or kylin local test metadata which is in "${KYLIN_SOURCE}/example/test_case_data/localmeta_n"
+     * Set `kylin.storage.url` to a path of your local machine, like `kylin.storage.url=/tmp/kylin`, your should create the folder first
+     * Set `kylin.env.zookeeper-is-local=true` 
+     * set `kylin.env.hdfs-working-dir` to a path of your local machine with prefix "file://", like `kylin.env.hdfs-working-dir=file:///tmp/kylin_data`
+     * Set `kylin.engine.spark-conf.spark.master` to local mode, `kylin.engine.spark-conf.spark.master=local`
+     * Set `kylin.engine.spark-conf.spark.eventLog.dir` to a path of your local machine for the spark log, like `kylin.engine.spark-conf.spark.eventLog.dir=/tmp/spark-history`, your should create the folder first
 
    6. Open config menu in "Run->Debug Configurations", set the main class with reference `org.apache.kylin.rest.DebugTomcat`, set "VM options" with `-Dspark.local=true`, set "Working directory" with `$MODULE_WORKING_DIR$`, toggle option "Include dependencies with 'Provided' scope". Press button of Debug.
 
