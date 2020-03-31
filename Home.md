@@ -70,7 +70,7 @@ This proposal is to use Apache Parquet + Spark to replace HBase:
 
 ### Cube building
 New cube build engine is faster and cost less storage space in file system.
-[[images/build_compare.png]]
+[[images/build_storage.png]][[images/build_time.png]]
 
 ## Spark building engine
 
