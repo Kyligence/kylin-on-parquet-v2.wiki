@@ -59,7 +59,8 @@ There are two ways to debug locally without connecting with sandbox
    2. Copy WEB-INF  under `server/src/main/webapp/WEB-INF` to `webapp/app/WEB-INF`
 
    	```shell
-   	cp $KYLIN_SOURCE_DIR/server/src/main/webapp/WEB-INF $KYLIN_SOURCE_DIR/webapp/app/WEB-INF
+        cd $KYLIN_SOURCE_DIR
+   	cp -r server/src/main/webapp/WEB-INF webapp/app/WEB-INF
    	```
 
    3. Install the dependencies of web app, please comfirm `npm` installed on your machine, if not, please refert to https://www.npmjs.com/get-npm
