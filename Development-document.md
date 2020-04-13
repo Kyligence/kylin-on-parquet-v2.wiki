@@ -44,6 +44,11 @@ cd ${KYLIN_SOURCE_CODE}
 # For CDH5.7
 ./build/script/package.sh -P cdh5.7
 # After finished, the package will be avaliable in the directory ${KYLIN_SOURCE_CODE}/dist/
+
+# If running on HDP, you need to uncomment the following properties in kylin.properties
+kylin.engine.spark-conf.spark.driver.extraJavaOptions=-Dhdp.version=current
+kylin.engine.spark-conf.spark.yarn.am.extraJavaOptions=-Dhdp.version=current
+kylin.engine.spark-conf.spark.executor.extraJavaOptions=-Dhdp.version=current
 ```
   
 ## Debug
