@@ -35,7 +35,7 @@ mvn clean install -DskipTests
   SPARK_LOCAL_IP=${VPN_LOCAL_IP}
   ```
 
-## How to package
+## How to package && depoly
 ```shell
 cd ${KYLIN_SOURCE_CODE}
 # For HDP2.x
