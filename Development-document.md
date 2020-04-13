@@ -38,7 +38,10 @@ mvn clean install -DskipTests
 ## How to package
 ```shell
 cd ${KYLIN_SOURCE_CODE}
-# Now only on CDH5.7
+# For HDP2.x
+./build/script/package.sh
+
+# For CDH5.7
 ./build/script/package.sh -P cdh5.7
 # After finished, the package will be avaliable in the directory ${KYLIN_SOURCE_CODE}/dist/
 ```
