@@ -92,7 +92,7 @@ There are two ways to debug locally without connecting with sandbox
 
    5. Open the config file for local debug with path "$KYLIN_SOURCE_DIR/examples/test_case_data/sandbox/kylin.properties", config items below:
 
-     * Set `kylin.metadata.url` to a path of your local metadata or kylin local test metadata which is in "${KYLIN_SOURCE}/example/test_case_data/localmeta_n"
+     * Set `kylin.metadata.url` to a path of your local metadata or kylin local test metadata which is in "${KYLIN_SOURCE}/example/test_case_data/parquet_test"
      * Set `kylin.env.zookeeper-is-local=true`
      * Set `kylin.storage.url` to a path of your local machine, like `kylin.storage.url=/tmp/kylin`, your should create the folder first
      * set `kylin.env.hdfs-working-dir` to a path of your local machine with prefix "file://", like `kylin.env.hdfs-working-dir=file:///tmp/kylin_data`
