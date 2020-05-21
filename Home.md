@@ -5,12 +5,21 @@
 - [Why Kylin on Parquet](#why-kylin-on-parquet)
   - [Storage](#storage)
   - [Query](#query)
+    - [Kylin](#kylin)
+    - [Parquet](#parquet)
+  - [Cube building](#cube-building)
 - [Spark building engine](#spark-building-engine)
   - [Interfaces](#interfaces)
-    - [Cube building](#cube-building)
+    - [Cube building](#cube-building-1)
     - [Cube merge](#cube-merge)
   - [Cubing steps](#cubing-steps)
     - [Resources](#resources)
+      - [Collect and dump the following three source info](#collect-and-dump-the-following-three-source-info)
+      - [Adaptively adjust spark parameters](#adaptively-adjust-spark-parameters)
+      - [Flat table and Gloable Dictionary](#flat-table-and-gloable-dictionary)
+        - [Improve](#improve)
+        - [Build process](#build-process)
+        - [Bucket concept](#bucket-concept)
   - [Cube build](#cube-build)
   - [Storage](#storage-1)
     - [Parquet file schema](#parquet-file-schema)
@@ -119,9 +128,27 @@ New cube build engine is faster and cost less storage space in file system.
 ##### Adaptively adjust spark parameters
   * Turned on by default
   * Cluster mode only
-  * Affect spark configuration property: spark.executor.instances
+  * Affect spark configuration property
+    ```properties
+    kylin.engine.spark-conf.spark.executor.instances
+    kylin.engine.spark-conf.spark.executor.cores
+    kylin.engine.spark-conf.spark.executor.memory
+    kylin.engine.spark-conf.spark.executor.memoryOverhead
+    kylin.engine.spark-conf.spark.sql.shuffle.partitions
+    kylin.engine.spark-conf.spark.driver.memory
+    kylin.engine.spark-conf.spark.driver.memoryOverhead
+    kylin.engine.spark-conf.spark.driver.cores
+    ```
+  * Driver memory base is 1024M, it will adujst by the number of cuboids. The adjust strategy is define in KylinConfigBase.java
+    ```java
+     public int[] getSparkEngineDriverMemoryStrategy() {
+        String[] dft = { "2", "20", "100" };
+        return getOptionalIntArray("kylin.engine.driver-memory-strategy", dft);
+    }
+    ```
 
   [[images/adaptively_adjust.png]]
+
 ##### Flat table and Gloable Dictionary
 
 ###### Improve
