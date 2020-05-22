@@ -71,6 +71,7 @@ There are two ways to debug locally without connecting with sandbox
    merge two segments and check parquet file
    
 * **Debug with tomcat without hadoop environment**
+   (It is worth to say that if you want to debug with tomcat without hadoop environment, you can only use local csv data source, cannot use hive tables)
 
    1. Clone and compile Kylin source code, and suppose the path for Kylin source code is `KYLIN_SOURCE_DIR`
 
