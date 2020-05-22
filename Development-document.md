@@ -26,7 +26,7 @@ mvn clean install -DskipTests
 * Download spark(Not support community version)
   ```bash
   # spark version is spark-2.4.1-os-kylin-r3
-  ${SOURCE_CODE_HOME}/build/script/download-spark.sh
+  wget https://download-resource.s3.cn-north-1.amazonaws.com.cn/osspark/spark-2.4.1-os-kylin-r3.tgz
   ```
   
 * If you submit Spark job through VPN service，you may need to change the following property which in ${SPARK_HOME}/spark-env.sh 
