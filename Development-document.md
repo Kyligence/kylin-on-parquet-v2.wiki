@@ -23,7 +23,7 @@ mvn clean install -DskipTests
   package the job jar 
 
 ## Environment
-* Download spark(Not support community version)
+* Download spark(Not support community version for now)
   ```bash
   # spark version is spark-2.4.1-os-kylin-r3
   wget https://download-resource.s3.cn-north-1.amazonaws.com.cn/osspark/spark-2.4.1-os-kylin-r3.tgz
