@@ -54,7 +54,7 @@ kylin.engine.spark-conf.spark.executor.extraJavaOptions=-Dhdp.version=current
 ## Configuration
 ```shell
 # Most properties are still supported
-# As the query engine uses Spark engine, we provided spark configuration for query engine, you can add configure spark by add the property like follow:
+# As the query engine uses Spark engine, we provided spark configuration for query engine, you can configure spark by add the property like follow:
 kylin.query.spark-conf.spark.executor.cores=5
 # Cube build engine only supports spark engine, spark configuration as follows:
 kylin.engine.spark-conf.spark.executor.cores=5
