@@ -50,6 +50,15 @@ kylin.engine.spark-conf.spark.driver.extraJavaOptions=-Dhdp.version=current
 kylin.engine.spark-conf.spark.yarn.am.extraJavaOptions=-Dhdp.version=current
 kylin.engine.spark-conf.spark.executor.extraJavaOptions=-Dhdp.version=current
 ```
+
+## Configuration
+```shell
+# Most properties are still supported
+# As the query engine uses Spark engine, we provided spark configuration for query engine, you can add configure spark by add the property like follow:
+kylin.query.spark-conf.spark.executor.cores=5
+# Cube build engine only supports spark engine, spark configuration as follows:
+kylin.engine.spark-conf.spark.executor.cores=5
+```
   
 ## Debug
 There are two ways to debug locally without connecting with sandbox
