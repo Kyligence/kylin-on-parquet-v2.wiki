@@ -24,6 +24,10 @@
   - [Storage](#storage-1)
     - [Parquet file schema](#parquet-file-schema)
     - [Data types mapping in Parquet](#data-types-mapping-in-parquet)
+- [Query optimize](#query-optimize)
+  - [FilePruner](#filepruner)
+    - [Effection](#effection)
+    - [How to use](#how-to-use)
 
 <!-- /TOC -->
 
@@ -222,3 +226,27 @@ Datetime type |	DateType |	INT32
 * How computed columns are stored
     * Bitmap: Binary
     * TopN: Binary
+
+
+## Query optimize
+
+### FilePruner
+
+#### Effection
+* Prune segment with partition column(Date type)
+* Prune cuboid parquet files with shard by columns
+
+#### How to use
+* Prune with paritition column will auto analyse date range to prune segments
+* Prune shard columns
+    1. Identify the columns that need shard by. It's usually the column that used after where. For example: "select count from kylin_sales left join kylin_order where seller_id = '100041'", the "shard by" column is seller_id.
+
+    2. Edit cube. The shard by column should set as normal column not derived column.
+
+    3. Set "Shard by" to true in "Cube edit" -> "Advanced Setting" -> "Rowkey"
+
+    4. Set "kylin.storage.columnar.shard-rowcount" in kylin.properties, the default value is 2500000. The property is used to cut the cuboid file into multiple files and then filter out unwanted files when query.
+
+Limit:
+
+As for now, the shard by is set by cube leve, so there should only be one shard by column. In the future, we may support multi shard by columns with cuboid level. And community users can also give more suggestions.
